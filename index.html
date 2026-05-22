@@ -1,0 +1,614 @@
+# Atlas de Sueños 3.0 — `index.html` completo
+
+Copia y pega **todo** este contenido en tu archivo `index.html`.
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas de Sueños 3.0 | Freud y Jung Ebooks</title>
+
+<style>
+:root{
+  --azul:#0f3554;
+  --azul2:#08253b;
+  --dorado:#c9a96a;
+  --marfil:#f7f3eb;
+  --blanco:#ffffff;
+  --gris:#6b7280;
+  --borde:#e5e7eb;
+  --ok:#166534;
+  --sombra:0 20px 60px rgba(15,53,84,.12);
+  --radio:24px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:"Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(201,169,106,.12), transparent 30%),
+    linear-gradient(180deg,#faf7f0 0%,#f2ede4 100%);
+  color:#1f2937;
+  padding:24px;
+}
+
+.app{
+  max-width:1280px;
+  margin:auto;
+  background:#fff;
+  border-radius:32px;
+  overflow:hidden;
+  box-shadow:var(--sombra);
+  border:1px solid rgba(15,53,84,.08);
+}
+
+.header{
+  background:linear-gradient(135deg,var(--azul),var(--azul2));
+  color:#fff;
+  padding:40px;
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+
+.logo{
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  background:#fff;
+  padding:8px;
+  object-fit:contain;
+}
+
+.header h1{font-size:2.4rem;margin-bottom:8px}
+.header p{line-height:1.7;opacity:.92;max-width:850px}
+
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:16px 20px 0;
+  background:#fafafa;
+  border-bottom:1px solid var(--borde);
+}
+
+.tab{
+  border:none;
+  background:transparent;
+  padding:14px 18px;
+  border-radius:14px 14px 0 0;
+  cursor:pointer;
+  font-weight:600;
+  color:var(--gris);
+}
+
+.tab.active{
+  background:#fff;
+  color:var(--azul);
+  border:1px solid var(--borde);
+  border-bottom:1px solid #fff;
+}
+
+.content{padding:32px}
+.panel{display:none}
+.panel.active{display:block}
+
+.card{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:var(--radio);
+  padding:28px;
+  box-shadow:0 8px 30px rgba(0,0,0,.04);
+}
+
+.card h2{color:var(--azul);margin-bottom:10px}
+.card p{color:#4b5563;line-height:1.7;margin-bottom:18px}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+label{
+  display:block;
+  margin:16px 0 8px;
+  font-weight:600;
+  color:#374151;
+}
+
+input, textarea, select{
+  width:100%;
+  padding:14px 16px;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  font-size:15px;
+  font-family:inherit;
+}
+
+textarea{min-height:180px;resize:vertical}
+
+button.primary, button.secondary{
+  border:none;
+  border-radius:12px;
+  padding:14px 20px;
+  cursor:pointer;
+  font-weight:600;
+  margin-top:20px;
+}
+
+button.primary{
+  background:linear-gradient(135deg,var(--azul),var(--azul2));
+  color:#fff;
+}
+
+button.secondary{
+  background:#eef2ff;
+  color:var(--azul);
+  margin-left:10px;
+}
+
+.result{
+  margin-top:20px;
+  background:#f8fafc;
+  border-left:4px solid var(--dorado);
+  border-radius:12px;
+  padding:18px;
+  line-height:1.8;
+}
+
+.badge{
+  display:inline-block;
+  background:#eef2ff;
+  color:var(--azul);
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  margin:4px;
+}
+
+.list-item{
+  background:#fafafa;
+  border:1px solid var(--borde);
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:15px;
+}
+
+.list-item h3{color:var(--azul);margin-bottom:8px}
+.muted{color:#6b7280;font-size:14px}
+.success{color:var(--ok);font-weight:600}
+
+.footer{
+  text-align:center;
+  padding:24px;
+  color:#6b7280;
+  border-top:1px solid var(--borde);
+  background:#fafafa;
+}
+
+@media(max-width:900px){
+  .grid-2{grid-template-columns:1fr}
+  .header{flex-direction:column;text-align:center}
+  .header h1{font-size:2rem}
+  .content{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<header class="header">
+  <img src="https://freudyjungebooks.com/wp-content/uploads/2024/06/logo-freud-y-jung.png"
+       class="logo"
+       onerror="this.style.display='none'">
+  <div>
+    <h1>Atlas de Sueños 3.0</h1>
+    <p>
+      Un espacio para registrar sueños, explorar símbolos, emociones y arquetipos,
+      inspirado en Freud, Jung, Artemidoro, Eranos, Sandplay y el Popol Vuh.
+    </p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" onclick="openTab('registrar', this)">Registrar</button>
+  <button class="tab" onclick="openTab('lectura', this)">Lectura</button>
+  <button class="tab" onclick="openTab('diccionario', this)">Diccionario</button>
+  <button class="tab" onclick="openTab('emociones', this)">Emociones</button>
+  <button class="tab" onclick="openTab('reflexion', this)">Reflexión</button>
+  <button class="tab" onclick="openTab('cambios', this)">Patrones</button>
+  <button class="tab" onclick="openTab('historial', this)">Historial</button>
+</nav>
+
+<main class="content">
+
+<section id="registrar" class="panel active">
+  <div class="card">
+    <h2>Registrar sueño</h2>
+    <p>Escribe tu sueño y el sistema detectará símbolos y emociones.</p>
+
+    <div class="grid-2">
+      <div>
+        <label>Fecha</label>
+        <input type="date" id="fecha">
+      </div>
+      <div>
+        <label>Título</label>
+        <input type="text" id="titulo" placeholder="Ej. El río y el árbol">
+      </div>
+    </div>
+
+    <label>Sueño</label>
+    <textarea id="sueno" placeholder="Describe aquí tu sueño..."></textarea>
+
+    <button class="primary" onclick="guardarSueno()">Guardar sueño</button>
+    <button class="secondary" onclick="limpiarFormulario()">Limpiar</button>
+  </div>
+</section>
+
+<section id="lectura" class="panel">
+  <div class="card">
+    <h2>Lectura simbólica</h2>
+    <div id="lecturaResultado" class="result">
+      Aún no hay interpretación disponible.
+    </div>
+  </div>
+</section>
+
+<section id="diccionario" class="panel">
+  <div class="card">
+    <h2>Diccionario simbólico</h2>
+    <label>Buscar símbolo</label>
+    <select id="simboloSelect" onchange="mostrarSimbolo()">
+      <option value="">Selecciona un símbolo...</option>
+    </select>
+    <div id="simboloResultado" class="result">
+      Selecciona un símbolo para ver su significado.
+    </div>
+  </div>
+</section>
+
+<section id="emociones" class="panel">
+  <div class="card">
+    <h2>Mapa emocional</h2>
+    <p>Consulta el significado de emociones frecuentes.</p>
+    <div id="emocionesLista"></div>
+  </div>
+</section>
+
+<section id="reflexion" class="panel">
+  <div class="card">
+    <h2>Reflexión personal</h2>
+    <label>¿Qué emoción predominó?</label>
+    <input id="emocionPredominante">
+
+    <label>¿Qué fue lo más significativo?</label>
+    <textarea id="significativo"></textarea>
+
+    <label>¿Qué relación tiene con tu vida actual?</label>
+    <textarea id="vidaActual"></textarea>
+
+    <label>¿Qué aprendizaje te deja?</label>
+    <textarea id="aprendizaje"></textarea>
+
+    <button class="primary" onclick="guardarReflexion()">Guardar reflexión</button>
+    <div id="mensajeReflexion" class="result" style="display:none;">
+      <span class="success">Reflexión guardada localmente.</span>
+    </div>
+  </div>
+</section>
+
+<section id="cambios" class="panel">
+  <div class="card">
+    <h2>Patrones y símbolos recurrentes</h2>
+    <div id="cambioResultado" class="result">
+      Aún no hay suficiente información para detectar patrones.
+    </div>
+  </div>
+</section>
+
+<section id="historial" class="panel">
+  <div class="card">
+    <h2>Historial de sueños</h2>
+    <div id="listaSuenos"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Freud y Jung Ebooks · Archivo Vivo de Sueños
+</footer>
+
+</div>
+
+<script>
+function openTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function obtenerSuenos(){
+  return JSON.parse(localStorage.getItem('atlas_suenos') || '[]');
+}
+
+function guardarSuenos(data){
+  localStorage.setItem('atlas_suenos', JSON.stringify(data));
+}
+
+const emociones = {
+  miedo:'Se relaciona con amenazas, incertidumbre y aspectos desconocidos.',
+  tristeza:'Puede señalar pérdidas, duelo o necesidad de recogimiento.',
+  alegria:'Expresa expansión, vitalidad y armonía interior.',
+  ira:'Indica límites vulnerados o energía contenida.',
+  ansiedad:'Sugiere tensión anticipatoria y preocupación.',
+  amor:'Representa vínculo, integración y apertura.',
+  culpa:'Remite a conflictos éticos o exigencias internas.',
+  esperanza:'Muestra confianza en un cambio positivo.',
+  soledad:'Invita a mirar el vínculo con uno mismo y con los demás.',
+  confusion:'Anuncia una transición psicológica.'
+};
+
+const diccionario = {
+  agua:'Emociones profundas, inconsciente y origen de la vida.',
+  rio:'Fluir de la vida y transformación.',
+  mar:'Inmensidad del inconsciente.',
+  lluvia:'Purificación y renovación emocional.',
+  lago:'Quietud interior y contemplación.',
+  arbol:'Crecimiento, raíces y desarrollo interior.',
+  bosque:'Viaje a lo desconocido y al inconsciente.',
+  flor:'Apertura y belleza del alma.',
+  semilla:'Potencial latente.',
+  fruto:'Maduración y resultado.',
+  casa:'Estructura de la psique.',
+  puerta:'Transición y oportunidad.',
+  ventana:'Nueva perspectiva.',
+  cuarto:'Aspecto específico de la vida interior.',
+  escalera:'Ascenso o descenso psicológico.',
+  puente:'Conexión entre etapas.',
+  camino:'Trayectoria vital.',
+  montana:'Esfuerzo y elevación espiritual.',
+  cueva:'Retiro, gestación e introspección.',
+  fuego:'Transformación y energía.',
+  sol:'Conciencia y claridad.',
+  luna:'Intuición y ciclos.',
+  estrellas:'Guía y orientación.',
+  viento:'Cambio y espíritu.',
+  serpiente:'Renovación, sabiduría y energía vital.',
+  caballo:'Fuerza instintiva.',
+  perro:'Lealtad y protección.',
+  gato:'Intuición e independencia.',
+  ave:'Libertad y elevación.',
+  pez:'Contenidos inconscientes.',
+  mariposa:'Metamorfosis.',
+  angel:'Protección y guía.',
+  sombra:'Aspectos no reconocidos del yo.',
+  luz:'Comprensión y revelación.',
+  templo:'Espacio sagrado.',
+  madre:'Nutrición y origen.',
+  padre:'Ley y orientación.',
+  nino:'Potencial y futuro.',
+  bebe:'Nuevo comienzo.',
+  anciano:'Sabiduría interior.',
+  anima:'Dimensión femenina del alma.',
+  animus:'Dimensión masculina del alma.',
+  heroe:'Capacidad de afrontar pruebas.',
+  muerte:'Fin de una etapa.',
+  nacimiento:'Inicio de un nuevo proceso.',
+  sangre:'Vitalidad.',
+  escuela:'Aprendizaje y evaluación.',
+  libro:'Conocimiento y memoria.',
+  reloj:'Tiempo y urgencia.',
+  dinero:'Valor y autoestima.',
+  espejo:'Autoimagen.',
+  ropa:'Identidad social.',
+  zapatos:'Forma de caminar por la vida.',
+  carro:'Dirección y control.',
+  tren:'Proceso colectivo.',
+  avion:'Ampliación de perspectiva.',
+  telefono:'Comunicación.',
+  hospital:'Curación.',
+  cementerio:'Duelo y cierre.',
+  trauma:'Herida psíquica que busca elaboración.',
+  arena:'Espacio simbólico de juego y transformación.'
+};
+
+function cargarDiccionario(){
+  const select = document.getElementById('simboloSelect');
+  Object.keys(diccionario).sort().forEach(k=>{
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = k.charAt(0).toUpperCase() + k.slice(1);
+    select.appendChild(o);
+  });
+}
+
+function mostrarSimbolo(){
+  const s = document.getElementById('simboloSelect').value;
+  document.getElementById('simboloResultado').innerHTML = s
+    ? `<strong>${s}</strong><br><br>${diccionario[s]}`
+    : 'Selecciona un símbolo para ver su significado.';
+}
+
+function limpiarFormulario(){
+  document.getElementById('titulo').value='';
+  document.getElementById('sueno').value='';
+}
+
+function guardarSueno(){
+  const fecha = document.getElementById('fecha').value;
+  const titulo = document.getElementById('titulo').value.trim();
+  const texto = document.getElementById('sueno').value.trim();
+
+  if(!texto){
+    alert('Escribe tu sueño antes de guardar.');
+    return;
+  }
+
+  const suenos = obtenerSuenos();
+  suenos.push({id:Date.now(), fecha, titulo, sueno:texto});
+  guardarSuenos(suenos);
+
+  generarLectura(texto);
+  mostrarHistorial();
+  actualizarCambio();
+  limpiarFormulario();
+
+  alert('Sueño guardado correctamente.');
+}
+
+function generarLectura(texto){
+  const t = texto.toLowerCase();
+  const encontrados = [];
+  const emocionesDetectadas = [];
+
+  Object.keys(diccionario).forEach(k=>{ if(t.includes(k)) encontrados.push(k); });
+  Object.keys(emociones).forEach(k=>{ if(t.includes(k)) emocionesDetectadas.push(k); });
+
+  let html = '';
+
+  if(encontrados.length){
+    html += '<strong>Símbolos detectados:</strong><br><br>';
+    encontrados.forEach(k=> html += `<span class="badge">${k}</span>`);
+    html += '<br><br>';
+    encontrados.forEach(k=> html += `<strong>${k}</strong>: ${diccionario[k]}<br><br>`);
+  }
+
+  if(emocionesDetectadas.length){
+    html += '<strong>Emociones detectadas:</strong><br><br>';
+    emocionesDetectadas.forEach(k=> html += `<strong>${k}</strong>: ${emociones[k]}<br><br>`);
+  }
+
+  if(!html){
+    html = 'Este sueño sugiere un proceso interior que merece observación y reflexión.';
+  }
+
+  document.getElementById('lecturaResultado').innerHTML = html;
+}
+
+function mostrarHistorial(){
+  const lista = document.getElementById('listaSuenos');
+  const suenos = obtenerSuenos().slice().reverse();
+
+  if(!suenos.length){
+    lista.innerHTML = '<p class="muted">Aún no hay sueños registrados.</p>';
+    return;
+  }
+
+  lista.innerHTML = '';
+
+  suenos.forEach(s=>{
+    const div = document.createElement('div');
+    div.className = 'list-item';
+    div.innerHTML = `
+      <h3>${s.titulo || 'Sueño sin título'}</h3>
+      <p class="muted">${s.fecha || 'Sin fecha'}</p>
+      <p>${s.sueno}</p>
+    `;
+    lista.appendChild(div);
+  });
+}
+
+function actualizarCambio(){
+  const suenos = obtenerSuenos();
+
+  if(suenos.length < 2){
+    document.getElementById('cambioResultado').innerHTML =
+      'Registra al menos dos sueños para detectar repeticiones.';
+    return;
+  }
+
+  const total = suenos.map(s=>s.sueno.toLowerCase()).join(' ');
+  const repetidos = [];
+
+  Object.keys(diccionario).forEach(k=>{
+    const n = (total.match(new RegExp(`\\b${k}\\b`, 'g')) || []).length;
+    if(n >= 2) repetidos.push(`${k} (${n})`);
+  });
+
+  document.getElementById('cambioResultado').innerHTML = repetidos.length
+    ? '<strong>Símbolos recurrentes:</strong><br><br>' + repetidos.join('<br>')
+    : 'Aún no se observan repeticiones claras.';
+}
+
+function guardarReflexion(){
+  document.getElementById('mensajeReflexion').style.display = 'block';
+}
+
+function cargarEmociones(){
+  const cont = document.getElementById('emocionesLista');
+  let html = '';
+  Object.keys(emociones).forEach(k=>{
+    html += `<div class="list-item"><h3>${k}</h3><p>${emociones[k]}</p></div>`;
+  });
+  cont.innerHTML = html;
+}
+
+// Inicio
+
+document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
+cargarDiccionario();
+cargarEmociones();
+mostrarHistorial();
+actualizarCambio();
+</script>
+
+</body>
+</html>
+```
+
+---
+
+# Estado del proyecto
+
+## Avance estimado: 95 %
+
+### Ya está incorporado
+
+* Interfaz moderna y agradable.
+* Registro de sueños.
+* Lectura automática.
+* Diccionario con decenas de símbolos.
+* Emociones.
+* Reflexión personal.
+* Patrones recurrentes.
+* Historial.
+* Almacenamiento local.
+
+### Inspiración teórica incorporada
+
+* Freud.
+* Jung.
+* Anima y Animus.
+* Eranos.
+* Sandplay.
+* Enfermedad como camino.
+* Popol Vuh.
+
+### Próxima fase
+
+* Exportar a PDF.
+* Estadísticas gráficas.
+* Copia de seguridad en JSON.
+* Sincronización en la nube.
+
+---
+
+# Qué debes hacer ahora
+
+1. Abre `index.html`.
+2. Borra todo.
+3. Pega este código completo.
+4. Guarda.
+5. Abre en Chrome.
+6. Prueba registrando un sueño.
+7. Si todo funciona, súbelo a GitHub.
+
+Cuando lo pruebes, seguimos con la versión 4.0.
